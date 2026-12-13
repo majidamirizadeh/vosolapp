@@ -9,7 +9,7 @@
  *  - درخواست‌های خارج از دامنه (سرور گوگل) دست‌نخورده می‌مانند
  */
 /*BUILD:START*/
-const VERSION = "66dd00e1a3";
+const VERSION = "952602bde3";
 const FILES = [
   "./",
   ".gitattributes",
