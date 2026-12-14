@@ -1,12 +1,4 @@
-/* ═══════════════════════════════════════════════════════════════════
- *  فونت‌ها
- *  فونت اصلی برنامه «خانا» (Khana) است. دو فایل زیر را در پوشهٔ assets/fonts/ بگذارید تا فعال شود:
- *      Khana-Regular.woff2   (وزن ۴۰۰)      Khana-Bold.woff2   (وزن ۷۰۰)
- *  تا آن زمان (یا اگر فایل نبود) وزیرمتن جایگزین می‌شود.
- *  ⚠ وزیرمتن را حذف نکنید: مهر اطلاعات روی عکس‌ها با آن ساخته می‌شود.
- * ═══════════════════════════════════════════════════════════════════ */
-@font-face { font-family: "Khana"; font-weight: 400; font-style: normal; font-display: swap; src: local("Khana"), local("Khana Regular"), url("../../assets/fonts/Khana-Regular.woff2") format("woff2"); }
-@font-face { font-family: "Khana"; font-weight: 700; font-style: normal; font-display: swap; src: local("Khana Bold"), local("Khana-Bold"), url("../../assets/fonts/Khana-Bold.woff2") format("woff2"); }
+/* فونت اصلی برنامه وزیرمتن است؛ فایل‌های آن در assets/fonts موجود هستند. */
 @font-face { font-family: "Vazirmatn"; font-weight: 400; font-display: swap; src: url("../../assets/fonts/Vazirmatn-Regular.woff2") format("woff2"); }
 @font-face { font-family: "Vazirmatn"; font-weight: 700; font-display: swap; src: url("../../assets/fonts/Vazirmatn-Bold.woff2") format("woff2"); }
 
@@ -27,7 +19,7 @@
   --hdr-h: 56px; --nav-h: 62px; --fh: 46px;
   --safe-t: env(safe-area-inset-top, 0px);
   --safe-b: env(safe-area-inset-bottom, 0px);
-  --font: "Khana", "Vazirmatn", Tahoma, Arial, sans-serif;
+  --font: "Vazirmatn", Tahoma, Arial, sans-serif;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -485,6 +477,16 @@ option { color: var(--ink); }
 }
 .login-box h2 { text-align: center; color: var(--ink); margin: 10px 0 0; font-size: 1.2rem; }
 .login-box .info-text { margin-top: 2px; }
+/* کادر رمز و دکمهٔ نمایش؛ اندازه و چیدمان فیلد اصلی حفظ می‌شود. */
+.login-pass-wrap { position: relative; display: flex; align-items: center; }
+.login-pass-wrap #loginPass { width: 100%; padding-inline-end: 48px; }
+.login-pass-toggle {
+  position: absolute; inset-inline-end: 5px; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 38px; height: 38px; padding: 0;
+  border: 0; border-radius: 9px; background: transparent; color: var(--ink3); cursor: pointer;
+}
+.login-pass-toggle:active { background: var(--brand-l); }
+.login-pass-toggle svg { width: 21px; height: 21px; display: block; }
 .login-box label { margin-top: 14px; }
 .login-box .btn { margin-top: 16px; }
 .login-box .btn + .info-text { margin-top: 12px; }
