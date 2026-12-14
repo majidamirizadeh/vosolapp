@@ -117,19 +117,51 @@ async function setupInstallPrompt() {
 async function registerSW() {
   if (!("serviceWorker" in navigator)) return;
   try {
+    // وضعیت کنترل صفحه را پیش از ثبت سرویس‌ورکر نگه می‌داریم تا نصب اولیه باعث رفرش نشود.
+    const wasControlled = !!navigator.serviceWorker.controller;
+    let updateRequested = false;
+    let reloading = false;
     swReg = await navigator.serviceWorker.register("sw.js");
     const offer = (worker) =>
       toast("نسخه جدید برنامه آماده است", "info", {
         sticky: true,
-        action: { label: "به‌روزرسانی", run: () => worker.postMessage({ type: "SKIP_WAITING" }) },
+        action: {
+          label: "به‌روزرسانی",
+          run: () => {
+            // فقط با درخواست صریح کاربر، سرویس‌ورکر جدید فعال می‌شود.
+            updateRequested = true;
+            worker.postMessage({ type: "SKIP_WAITING" });
+          },
+        },
       });
     if (swReg.waiting && navigator.serviceWorker.controller) offer(swReg.waiting);
     swReg.addEventListener("updatefound", () => {
       const w = swReg.installing;
       w?.addEventListener("statechange", () => w.state === "installed" && navigator.serviceWorker.controller && offer(w));
     });
-    let reloading = false;
-    navigator.serviceWorker.addEventListener("controllerchange", () => { if (!reloading) { reloading = true; location.reload(); } });
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+      // نصب اول یا تغییر کنترل‌کننده بدون درخواست کاربر نباید صفحه را رفرش کند.
+      if (!wasControlled || !updateRequested || reloading) return;
+
+      const reloadPage = () => {
+        if (reloading) return;
+        reloading = true;
+        location.reload();
+      };
+
+      // اگر فرم ورود باز است، تا پایان ورود صبر می‌کنیم تا اطلاعات تایپ‌شده پاک نشود.
+      if (document.getElementById("loginOverlay")) {
+        const loginObserver = new MutationObserver(() => {
+          if (!document.getElementById("loginOverlay")) {
+            loginObserver.disconnect();
+            reloadPage();
+          }
+        });
+        loginObserver.observe(document.body, { childList: true, subtree: true });
+        return;
+      }
+      reloadPage();
+    });
   } catch (e) {
     console.warn("SW", e);
   }
